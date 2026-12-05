@@ -1,50 +1,77 @@
-
-#include <iostream>
-#include <string>
+#include<iostream>
+#include<string>
 using namespace std;
-class Visitor
+class visitor
 {
     string name;
     string host;
     string time;
 public:
-    Visitor(string n, string h, string t)
+    visitor()
+    {
+        cout << "Visitor object created.\n";
+    }
+    visitor(string n, string h, string t)
     {
         name = n;
         host = h;
         time = t;
-        cout << "\nVisitor checked in successfully!\n";
     }
     void display()
     {
-        cout << "\n----------------------------------------\n";
-        cout << "          VISITOR INFORMATION\n";
-        cout << "----------------------------------------\n";
-        cout << "Visitor Name : " << name << endl;
+        cout << "\nVisitor Name : " << name << endl;
         cout << "Host Name    : " << host << endl;
         cout << "Check-in Time: " << time << endl;
-        cout << "----------------------------------------\n";
     }
 };
 int main()
 {
-    string name, host, time;
+    int capacity, choice;
     cout << "========================================\n";
     cout << "       OFFICE VISITOR MANAGEMENT\n";
     cout << "========================================\n";
-    cout << "\nEnter Visitor Name: ";
-    getline(cin, name);
-    cout << "Enter Host Name: ";
-    getline(cin, host);
-    cout << "Enter Check-in Time: ";
-    getline(cin, time);
-    Visitor v1(name, host, time);
-    v1.display();
-    cout<<"1.Check-in "<<endl;
-    cout<<"2.Check-out"<<endl;
-    cout<<"3.visitor log:"<<endl;
-    cout<<"4.Visitors inside"<<endl;
-    cout<<"5.Exit"<<endl;
-
+    cout << "\nEnter maximum visitor capacity: ";
+    cin >> capacity;
+    if (capacity <= 0)
+    {
+        cout << "Invalid capacity!\n";
+        return 0;
+    }
+    visitor* visitors = new visitor[capacity];
+    cout << "\nCapacity set to: " << capacity << " visitors\n";
+    do
+    {
+        cout << "\n========== MAIN MENU ==========\n";
+        cout << "1. Check In Visitor\n";
+        cout << "2. Check Out Visitor\n";
+        cout << "3. Visitor Log\n";
+        cout << "4. Visitors Inside\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+        switch (choice)
+        {
+            case 1:
+                cout << "Check-in feature will be added next.\n";
+                break;
+            case 2:
+                cout << "Check-out feature will be added next.\n";
+                break;
+            case 3:
+                cout << "Visitor log will be added later.\n";
+                break;
+            case 4:
+                cout << "Visitor count feature will be added later.\n";
+                break;
+            case 5:
+                cout << "\nExiting the system...\n";
+                break;
+            default:
+                cout << "Invalid choice! Try again.\n";
+        }
+    } while (choice != 5);
+    delete[] visitors;
+    cout << "Memory released successfully!\n";
+    cout << "Thank you for using the system.\n";
     return 0;
 }
