@@ -1,5 +1,6 @@
 #include<iostream>
 #include<string>
+#include<limits>
 using namespace std;
 class visitor
 {
@@ -7,8 +8,7 @@ class visitor
     string host;
     string time;
 public:
-    visitor(){
-    }
+    visitor() {}
     visitor(string n, string h, string t)
     {
         name = n;
@@ -61,7 +61,7 @@ int main()
                 if (count < capacity)
                 {
                     string name, host, time;
-                    cin.ignore();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
                     cout << "\nEnter Visitor Name: ";
                     getline(cin, name);
                     cout << "Enter Host Name: ";
@@ -78,7 +78,35 @@ int main()
                 }
                 break;
             case 2:
-                cout << "\nCheck-out feature will be added tomorrow.\n";
+                if (count == 0)
+                {
+                    cout << "\nNo visitors are currently inside.\n";
+                }
+                else
+                {
+                    cout << "\n------ VISITORS INSIDE ------\n";
+                    for (int i = 0; i < count; i++)
+                    {
+                        cout << "\nVisitor Number: " << i + 1;
+                        visitors[i].display();
+                    }
+                    int number;
+                    cout << "\nEnter visitor number to check out: ";
+                    cin >> number;
+                    if (number >= 1 && number <= count)
+                    {
+                        for (int i = number - 1; i < count - 1; i++)
+                        {
+                            visitors[i] = visitors[i + 1];
+                        }
+                        count--;
+                        cout << "\nVisitor checked out successfully!\n";
+                    }
+                    else
+                    {
+                        cout << "\nInvalid visitor number!\n";
+                    }
+                }
                 break;
             case 3:
                 cout << "\nVisitor log will be added later.\n";
