@@ -7,15 +7,20 @@ class visitor
     string host;
     string time;
 public:
-    visitor()
-    {
-        cout << "Visitor object created.\n";
+    visitor(){
     }
     visitor(string n, string h, string t)
     {
         name = n;
         host = h;
         time = t;
+    }
+    visitor& operator=(const visitor& v)
+    {
+        name = v.name;
+        host = v.host;
+        time = v.time;
+        return *this;
     }
     void display()
     {
@@ -27,6 +32,7 @@ public:
 int main()
 {
     int capacity, choice;
+    int count = 0;
     cout << "========================================\n";
     cout << "       OFFICE VISITOR MANAGEMENT\n";
     cout << "========================================\n";
@@ -52,26 +58,43 @@ int main()
         switch (choice)
         {
             case 1:
-                cout << "Check-in feature will be added next.\n";
+                if (count < capacity)
+                {
+                    string name, host, time;
+                    cin.ignore();
+                    cout << "\nEnter Visitor Name: ";
+                    getline(cin, name);
+                    cout << "Enter Host Name: ";
+                    getline(cin, host);
+                    cout << "Enter Check-in Time: ";
+                    getline(cin, time);
+                    visitors[count] = visitor(name, host, time);
+                    count++;
+                    cout << "\nVisitor checked in successfully!\n";
+                }
+                else
+                {
+                    cout << "\nVisitor capacity is full!\n";
+                }
                 break;
             case 2:
-                cout << "Check-out feature will be added next.\n";
+                cout << "\nCheck-out feature will be added tomorrow.\n";
                 break;
             case 3:
-                cout << "Visitor log will be added later.\n";
+                cout << "\nVisitor log will be added later.\n";
                 break;
             case 4:
-                cout << "Visitor count feature will be added later.\n";
+                cout << "\nVisitors currently inside: " << count << endl;
                 break;
             case 5:
                 cout << "\nExiting the system...\n";
                 break;
             default:
-                cout << "Invalid choice! Try again.\n";
+                cout << "\nInvalid choice! Try again.\n";
         }
     } while (choice != 5);
     delete[] visitors;
-    cout << "Memory released successfully!\n";
+    cout << "\nMemory released successfully!\n";
     cout << "Thank you for using the system.\n";
     return 0;
 }
