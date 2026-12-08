@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 #include<limits>
+#include<stdexcept>
 using namespace std;
 class visitor
 {
@@ -57,24 +58,32 @@ int main()
         cin >> choice;
         switch (choice)
         {
-            case 1:
-                if (count < capacity)
+            case 1:                         
+                try
                 {
+                    if (count >= capacity)
+                    {
+                        throw runtime_error("Visitor capacity is full!");
+                    }
+
                     string name, host, time;
                     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
                     cout << "\nEnter Visitor Name: ";
                     getline(cin, name);
                     cout << "Enter Host Name: ";
                     getline(cin, host);
                     cout << "Enter Check-in Time: ";
                     getline(cin, time);
+
                     visitors[count] = visitor(name, host, time);
                     count++;
+
                     cout << "\nVisitor checked in successfully!\n";
                 }
-                else
+                catch (const runtime_error& e)
                 {
-                    cout << "\nVisitor capacity is full!\n";
+                    cout << "\nError: " << e.what() << endl;
                 }
                 break;
             case 2:
